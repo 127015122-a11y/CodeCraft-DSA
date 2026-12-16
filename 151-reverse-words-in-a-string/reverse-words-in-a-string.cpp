@@ -1,24 +1,22 @@
 class Solution {
 public:
     string reverseWords(string s) {
-        string res="";
-        int right=s.size()-1;
-        while(s[right]==' ') right--;
-        int l=0,left;
-        while(s[l]==' ') l++;
-        for(left=right;left>=l;left--){
-            if(s[left]==' '){
-                if(s[left+1]==' '){
-                    right--;
-                }
-                else{
-                res+=s.substr(left+1,right-left);
-                res+=" ";
-                right=left-1;
-                }
+        int i=0,j=0;
+        reverse(s.begin(),s.end());
+        int n=s.size();
+        while(i<n){
+            while(i<n && s[i]==' ') i++;
+            if(i==n) break;
+            if(j>0) {
+                s[j++]=' ';
             }
+            int start=i;
+            while(i<n && s[i]!=' ') i++;
+            reverse(s.begin()+start,s.begin()+i);
+            while(start<i)
+            s[j++]=s[start++];
         }
-        res+=s.substr(l,right-l+1);
-        return res;
+        s.resize(j);
+        return s;
     }
 };
